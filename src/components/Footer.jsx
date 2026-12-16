@@ -1,4 +1,5 @@
 function Footer() {
+    
     return (
         <footer>
             <h3>ShopEase</h3>
