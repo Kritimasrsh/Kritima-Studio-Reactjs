@@ -1,21 +1,21 @@
 function Marquee() {
   const words = [
-    'TIMELESS STYLE',
-    'MODERN ESSENTIALS',
-    'CURATED COLLECTIONS',
-    'EVERYDAY ELEGANCE',
-    'INDIVIDUAL EXPRESSION',
+    'WEAR YOUR OWN WAY',
+    'STYLE WITHOUT RULES',
+    'BEYOND THE ORDINARY',
+    'MADE FOR EVERY MOOD',
+    'THE ART OF BEING YOU',
     'KRITIMA STUDIO'
   ];
 
   return (
-    <div className="marquee">
+    <section className="marquee" aria-label="Studio philosophy">
       <div className="marquee-track">
-        {[0, 1].map((copy) => (
+        {[0, 1].map((group) => (
           <div
             className="marquee-group"
-            key={copy}
-            aria-hidden={copy === 1}
+            key={group}
+            aria-hidden={group === 1}
           >
             {words.map((word) => (
               <span key={word}>
@@ -26,7 +26,7 @@ function Marquee() {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
