@@ -1,18 +1,47 @@
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import CategoryNav from './components/CategoryNav';
+import Home from './pages/Home';
+import Shop from './pages/Shop';
+import ProductDetail from './pages/ProductDetail';
+import Wishlist from './pages/Wishlist';
+import useSmoothScroll from './hooks/useSmoothScroll';
+import './App.css';
 
-import Navbar from "./components/Navbar";
-import HeroSection from "./components/HeroSection";
-import Footer from "./components/Footer";
-import "./App.css";
+// Temporary page component
+function Page({ title }) {
+  return (
+    <section className="collection-preview">
+      <p>KRITIMA STUDIO</p>
+      <h2>{title}</h2>
+    </section>
+  );
+}
 
 function App() {
+  useSmoothScroll();
+
   return (
     <>
-      <div className="hero-wrapper">
-        <Navbar />
-        <HeroSection />
-      </div>
+      <Navbar />
+      <CategoryNav />
 
-      <Footer />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/about" element={<Page title="About Us" />} />
+          <Route path="/contact" element={<Page title="Contact" />} />
+          <Route path="/profile" element={<Page title="My Profile" />} />
+          <Route path="/orders" element={<Page title="My Orders" />} />
+          <Route path="/cart" element={<Page title="Shopping Bag" />} />
+          <Route path="/shipping-returns" element={<Page title="Shipping & Returns" />} />
+          <Route path="/faqs" element={<Page title="FAQs" />} />
+          <Route path="*" element={<Page title="Page Not Found" />} />
+        </Routes>
+      </main>
     </>
   );
 }
