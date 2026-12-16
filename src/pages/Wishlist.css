@@ -1,0 +1,10 @@
+/* Empty wishlist */
+.wishlist-empty { min-height: 45vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 15px; padding: 30px 15px; }
+.wishlist-empty h2 { font-size: clamp(25px, 3vw, 36px); font-weight: 500; letter-spacing: -.05em; }
+.wishlist-empty p { font-size: 13px; color: #777; }
+.wishlist-empty a { background: #101010; color: #fff; padding: 14px 22px; font-size: 10px; letter-spacing: 1px; margin-top: 8px; transition: background .3s; }
+.wishlist-empty a:hover { background: #333; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-empty a { transition: none; }
+}
