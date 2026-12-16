@@ -1,226 +1,133 @@
 import { useState, useRef, useEffect } from 'react';
-import {
-  Menu,
-  X,
-  Search,
-  ShoppingBag,
-  UserRound
-} from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, Search, ShoppingBag, UserRound } from 'lucide-react';
 import gsap from 'gsap';
+
+const menuLinks = [
+  ['Home', '/'],
+  ['Shop All', '/shop'],
+  ['About Us', '/about'],
+  ['Contact', '/contact']
+];
+
+const groups = [
+  {
+    title: 'YOUR ACCOUNT',
+    links: [
+      ['My Profile', '/profile'],
+      ['My Orders', '/orders'],
+      ['Wishlist', '/wishlist']
+    ]
+  },
+  {
+    title: 'CUSTOMER CARE',
+    links: [
+      ['Shipping & Returns', '/shipping-returns'],
+      ['FAQs', '/faqs']
+    ]
+  }
+];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-
   const navbarRef = useRef(null);
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
   const timelineRef = useRef(null);
+  const location = useLocation();
 
-  // Product categories
-
-  const categories = [
-    { name: 'New Arrivals', slug: 'new-arrivals' },
-    { name: 'Tops & Shirts', slug: 'tops-shirts' },
-    { name: 'Bottoms', slug: 'bottoms' },
-    { name: 'Dresses', slug: 'dresses' },
-    { name: 'Outerwear', slug: 'outerwear' },
-    { name: 'Footwear', slug: 'footwear' },
-    { name: 'Accessories', slug: 'accessories' },
-    { name: 'Sale', slug: 'sale' }
-  ];
-
-  // Company links
-
-  const companyLinks = [
-    { name: 'About Us', href: '/about' },
-    { name: 'Contact', href: '/contact' }
-  ];
-
-  // Account links
-
-  const accountLinks = [
-    { name: 'My Profile', href: '/profile' },
-    { name: 'My Orders', href: '/orders' },
-    { name: 'Wishlist', href: '/wishlist' }
-  ];
-
-  // Customer care links
-
-  const customerLinks = [
-    { name: 'Shipping & Returns', href: '/shipping-returns' },
-    { name: 'FAQs', href: '/faqs' }
-  ];
+  const closeMenu = () => setMenuOpen(false);
 
   // Menu animation
-
   useEffect(() => {
     const ctx = gsap.context(() => {
-
-      const reducedMotion = window.matchMedia(
+      const reduced = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
       ).matches;
 
-      gsap.set(menuRef.current, {
-        autoAlpha: 0,
-        y: reducedMotion ? 0 : -20
-      });
+      gsap.set(menuRef.current, { autoAlpha: 0, y: -15 });
+      gsap.set('.menu-animate', { opacity: 0, y: 15 });
 
-      gsap.set('.menu-animate', {
-        opacity: 0,
-        y: reducedMotion ? 0 : 18
-      });
-
-      timelineRef.current = gsap.timeline({
-        paused: true
-      });
-
-      timelineRef.current
+      timelineRef.current = gsap.timeline({ paused: true })
         .to(menuRef.current, {
-          autoAlpha: 1,
-          y: 0,
-          duration: reducedMotion ? 0 : 0.35,
-          ease: 'power3.out'
+          autoAlpha: 1, y: 0, duration: reduced ? 0 : .35
         })
         .to('.menu-animate', {
-          opacity: 1,
-          y: 0,
-          duration: reducedMotion ? 0 : 0.45,
-          stagger: reducedMotion ? 0 : 0.035,
-          ease: 'power3.out'
-        }, reducedMotion ? '>' : '-=0.15');
-
+          opacity: 1, y: 0,
+          duration: reduced ? 0 : .4,
+          stagger: reduced ? 0 : .035
+        }, '<');
     }, navbarRef);
 
     return () => ctx.revert();
   }, []);
 
-  // Open and close animation
-
+  // Toggle animation
   useEffect(() => {
-    if (menuOpen) {
-      timelineRef.current?.play();
-    } else {
-      timelineRef.current?.reverse();
-    }
+    menuOpen
+      ? timelineRef.current?.play()
+      : timelineRef.current?.reverse();
   }, [menuOpen]);
 
-  // Close menu outside the navbar
+  // Close after navigation
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location]);
 
+  // Outside click and Escape
   useEffect(() => {
     if (!menuOpen) return;
 
-    const handleOutsideClick = (event) => {
-      if (
-        navbarRef.current &&
-        !navbarRef.current.contains(event.target)
-      ) {
-        setMenuOpen(false);
-      }
+    const click = e => {
+      if (!navbarRef.current?.contains(e.target)) closeMenu();
     };
 
-    const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
+    const key = e => {
+      if (e.key === 'Escape') {
+        closeMenu();
         buttonRef.current?.focus();
       }
     };
 
-    document.addEventListener(
-      'pointerdown',
-      handleOutsideClick
-    );
-
-    document.addEventListener(
-      'keydown',
-      handleEscape
-    );
+    document.addEventListener('pointerdown', click);
+    document.addEventListener('keydown', key);
 
     return () => {
-      document.removeEventListener(
-        'pointerdown',
-        handleOutsideClick
-      );
-
-      document.removeEventListener(
-        'keydown',
-        handleEscape
-      );
+      document.removeEventListener('pointerdown', click);
+      document.removeEventListener('keydown', key);
     };
   }, [menuOpen]);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
-
   return (
     <header className="navbar" ref={navbarRef}>
-
-      {/* Hamburger menu */}
-
       <div className="nav-left">
         <button
           ref={buttonRef}
-          type="button"
-          className={`nav-icon menu-button ${
-            menuOpen ? 'menu-active' : ''
-          }`}
+          className={`nav-icon menu-button ${menuOpen ? 'menu-active' : ''}`}
           onClick={() => setMenuOpen(prev => !prev)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="category-menu"
         >
-          {menuOpen ? (
-            <X size={22} strokeWidth={1.5} />
-          ) : (
-            <Menu size={22} strokeWidth={1.5} />
-          )}
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {/* Brand logo */}
-
-      <a
-        href="/"
-        className="brand-logo"
-        onClick={closeMenu}
-      >
+      <Link to="/" className="brand-logo" onClick={closeMenu}>
         KRITIMA STUDIO
-      </a>
-
-      {/* Navbar actions */}
+      </Link>
 
       <div className="nav-actions">
-
-        <button
-          type="button"
-          className="nav-icon"
-          aria-label="Search"
-          onClick={closeMenu}
-        >
+        <Link to="/shop" className="nav-icon" aria-label="Search" onClick={closeMenu}>
           <Search size={21} strokeWidth={1.5} />
-        </button>
-
-        <button
-          type="button"
-          className="nav-icon"
-          aria-label="Shopping bag"
-          onClick={closeMenu}
-        >
+        </Link>
+        <Link to="/cart" className="nav-icon" aria-label="Shopping bag" onClick={closeMenu}>
           <ShoppingBag size={21} strokeWidth={1.5} />
-        </button>
-
-        <a
-          href="/profile"
-          className="nav-icon"
-          aria-label="My profile"
-          onClick={closeMenu}
-        >
+        </Link>
+        <Link to="/profile" className="nav-icon" aria-label="My profile" onClick={closeMenu}>
           <UserRound size={21} strokeWidth={1.5} />
-        </a>
-
+        </Link>
       </div>
-
-      {/* Dropdown menu */}
 
       <nav
         id="category-menu"
@@ -230,115 +137,54 @@ function Navbar() {
         aria-hidden={!menuOpen}
         inert={!menuOpen}
       >
-
         <div className="menu-content">
-
-          {/* Product categories */}
-
           <div className="menu-left">
-
             <p className="menu-heading menu-animate">
-              SHOP THE COLLECTIONS.
+              DISCOVER KRITIMA STUDIO.
             </p>
 
             <div className="menu-categories">
-
-              {categories.map(category => (
-                <a
-                  key={category.slug}
-                  href="#collections"
+              {menuLinks.map(([name, path]) => (
+                <Link
+                  key={path}
+                  to={path}
                   className="menu-category menu-animate"
                   onClick={closeMenu}
                 >
-                  {category.name}
-                </a>
+                  {name}
+                </Link>
               ))}
-
             </div>
-
           </div>
-
-          {/* Company and account navigation */}
 
           <div className="menu-right">
+            {groups.map(({ title, links }, index) => (
+              <div
+                key={title}
+                className={`menu-link-group ${index ? 'account-group' : ''}`}
+              >
+                <p className="menu-heading menu-animate">{title}</p>
 
-            <div className="menu-link-group">
-
-              <p className="menu-heading menu-animate">
-                DISCOVER KRITIMA STUDIO.
-              </p>
-
-              {companyLinks.map(link => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="menu-secondary-link menu-animate"
-                  onClick={closeMenu}
-                >
-                  {link.name}
-                </a>
-              ))}
-
-            </div>
-
-            {/* Account */}
-
-            <div className="menu-link-group account-group">
-
-              <p className="menu-heading menu-animate">
-                YOUR ACCOUNT
-              </p>
-
-              {accountLinks.map(link => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="menu-secondary-link menu-animate"
-                  onClick={closeMenu}
-                >
-                  {link.name}
-                </a>
-              ))}
-
-            </div>
-
-            {/* Customer care */}
-
-            <div className="menu-link-group account-group">
-
-              <p className="menu-heading menu-animate">
-                CUSTOMER CARE
-              </p>
-
-              {customerLinks.map(link => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="menu-secondary-link menu-animate"
-                  onClick={closeMenu}
-                >
-                  {link.name}
-                </a>
-              ))}
-
-            </div>
-
+                {links.map(([name, path]) => (
+                  <Link
+                    key={path}
+                    to={path}
+                    className="menu-secondary-link menu-animate"
+                    onClick={closeMenu}
+                  >
+                    {name}
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
-
         </div>
-
-        {/* Menu footer */}
 
         <div className="menu-footer menu-animate">
-
-          <p>FASHION FOR EVERY EXPRESSIONS.</p>
-
+          <p>FASHION FOR EVERY EXPRESSION.</p>
           <span>© 2026 KRITIMA STUDIO</span>
-
         </div>
-
       </nav>
-
     </header>
   );
 }
