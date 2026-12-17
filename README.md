@@ -49,6 +49,10 @@ Designed with a minimal aesthetic and a localized shopping experience for custom
 - Persistent client-side state
 
 ## Project Structure
+
+## Project Structure
+
+```text
 shopease/
 ├── public/
 │   └── images/
@@ -68,6 +72,8 @@ shopease/
 ├── package-lock.json
 ├── vite.config.js
 └── README.md
+```
+
 
 
 ## Getting Started
