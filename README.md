@@ -1,16 +1,99 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# KRITIMA STUDIO
 
-Currently, two official plugins are available:
+A modern fashion e-commerce website built with React and Vite, combining editorial design, smooth animations and an intuitive shopping experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Designed with a minimal aesthetic and a localized shopping experience for customers in Nepal.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Responsive editorial homepage
+- Animated typography and smooth scrolling
+- Category-based product browsing
+- Product search, filtering and price sorting
+- Dynamic product detail pages
+- Size and quantity selection
+- Wishlist with persistent storage
+- Shopping cart with quantity management
+- Dynamic cart count and price calculation
+- Product pricing in NPR
+- Nepal-based checkout with Cash on Delivery
+- Demo order confirmation
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- Vite
+- JavaScript (ES6+)
+- CSS3
+- React Router DOM
+- GSAP and ScrollTrigger
+- Lenis
+- Lucide React
+- Local Storage
+
+## React Concepts Implemented
+
+- Functional components and props
+- Reusable components
+- Conditional rendering
+- Dynamic routing
+- Context API
+- useState
+- useEffect
+- useRef
+- useMemo
+- useReducer
+- Custom hooks
+- Form handling and validation
+- Persistent client-side state
+
+## Project Structure
+shopease/
+├── public/
+│   └── images/
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+## Design Approach
+
+The website features oversized typography, neutral colors, editorial imagery and smooth animations. The design emphasizes simplicity, contemporary fashion and individual expression.
+
+
+
+
