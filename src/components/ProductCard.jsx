@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ImageOff } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
+import { formatPrice } from '../utils/formatPrice';
 
 function ProductCard({ product }) {
   const { isLiked, toggleWishlist } = useWishlist();
@@ -23,10 +24,7 @@ function ProductCard({ product }) {
               loading="lazy" onError={() => setImageError(true)} />
           )}
         </Link>
-
         {product.isNew && <span className="product-tag">NEW</span>}
-
-        {/* Wishlist button */}
         <button className="wishlist-button"
           onClick={() => toggleWishlist(product.id)}
           aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -35,12 +33,10 @@ function ProductCard({ product }) {
             fill={liked ? 'currentColor' : 'none'} />
         </button>
       </div>
-
       <div className="product-info">
         <Link to={path}>{product.name}</Link>
-        <span>${product.price.toFixed(2)}</span>
+        <span>{formatPrice(product.price)}</span>
       </div>
-
       <div className="product-colors">
         {product.colors.map(color => (
           <span key={color} style={{ backgroundColor: color }} />

@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Search, ShoppingBag, UserRound } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 import gsap from 'gsap';
 
 const menuLinks = [
@@ -35,6 +37,10 @@ function Navbar() {
   const buttonRef = useRef(null);
   const timelineRef = useRef(null);
   const location = useLocation();
+
+  // Global shopping bag and wishlist
+  const { cartCount } = useCart();
+  const { wishlist } = useWishlist();
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -118,13 +124,26 @@ function Navbar() {
       </Link>
 
       <div className="nav-actions">
-        <Link to="/shop" className="nav-icon" aria-label="Search" onClick={closeMenu}>
+        <Link to="/shop" className="nav-icon"
+          aria-label="Search" onClick={closeMenu}>
           <Search size={21} strokeWidth={1.5} />
         </Link>
-        <Link to="/cart" className="nav-icon" aria-label="Shopping bag" onClick={closeMenu}>
+
+        {/* Shopping bag counter */}
+        <Link to="/cart" className="nav-icon bag-icon"
+          aria-label={`Shopping bag, ${cartCount} items`}
+          onClick={closeMenu}>
           <ShoppingBag size={21} strokeWidth={1.5} />
+
+          {cartCount > 0 && (
+            <span className="bag-count" aria-hidden="true">
+              {cartCount > 99 ? '99+' : cartCount}
+            </span>
+          )}
         </Link>
-        <Link to="/profile" className="nav-icon" aria-label="My profile" onClick={closeMenu}>
+
+        <Link to="/profile" className="nav-icon"
+          aria-label="My profile" onClick={closeMenu}>
           <UserRound size={21} strokeWidth={1.5} />
         </Link>
       </div>
@@ -145,12 +164,9 @@ function Navbar() {
 
             <div className="menu-categories">
               {menuLinks.map(([name, path]) => (
-                <Link
-                  key={path}
-                  to={path}
+                <Link key={path} to={path}
                   className="menu-category menu-animate"
-                  onClick={closeMenu}
-                >
+                  onClick={closeMenu}>
                   {name}
                 </Link>
               ))}
@@ -159,20 +175,22 @@ function Navbar() {
 
           <div className="menu-right">
             {groups.map(({ title, links }, index) => (
-              <div
-                key={title}
-                className={`menu-link-group ${index ? 'account-group' : ''}`}
-              >
+              <div key={title}
+                className={`menu-link-group ${index ? 'account-group' : ''}`}>
                 <p className="menu-heading menu-animate">{title}</p>
 
                 {links.map(([name, path]) => (
-                  <Link
-                    key={path}
-                    to={path}
+                  <Link key={path} to={path}
                     className="menu-secondary-link menu-animate"
-                    onClick={closeMenu}
-                  >
+                    onClick={closeMenu}>
                     {name}
+
+                    {/* Wishlist counter */}
+                    {path === '/wishlist' && wishlist.length > 0 && (
+                      <span className="menu-count">
+                        ({wishlist.length})
+                      </span>
+                    )}
                   </Link>
                 ))}
               </div>

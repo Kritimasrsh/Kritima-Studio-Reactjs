@@ -5,10 +5,12 @@ import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ProductDetail from './pages/ProductDetail';
 import Wishlist from './pages/Wishlist';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
 import useSmoothScroll from './hooks/useSmoothScroll';
 import './App.css';
 
-// Temporary page component
+// Temporary pages
 function Page({ title }) {
   return (
     <section className="collection-preview">
@@ -32,11 +34,12 @@ function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="/about" element={<Page title="About Us" />} />
           <Route path="/contact" element={<Page title="Contact" />} />
           <Route path="/profile" element={<Page title="My Profile" />} />
           <Route path="/orders" element={<Page title="My Orders" />} />
-          <Route path="/cart" element={<Page title="Shopping Bag" />} />
           <Route path="/shipping-returns" element={<Page title="Shipping & Returns" />} />
           <Route path="/faqs" element={<Page title="FAQs" />} />
           <Route path="*" element={<Page title="Page Not Found" />} />
