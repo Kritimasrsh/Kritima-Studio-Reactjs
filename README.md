@@ -50,8 +50,6 @@ Designed with a minimal aesthetic and a localized shopping experience for custom
 
 ## Project Structure
 
-## Project Structure
-
 ```text
 shopease/
 ├── public/
