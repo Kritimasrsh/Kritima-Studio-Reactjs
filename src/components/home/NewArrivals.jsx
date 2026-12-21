@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { products } from '../data/products';
-import ProductCard from './ProductCard';
-import '../pages/Shop.css';
+import { products } from '../../data/products';
+import ProductCard from '../common/ProductCard';
+import '../../pages/Shop.css';
 import './NewArrivals.css';
 
 function NewArrivals() {
