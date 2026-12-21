@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Heart, ArrowLeft } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
 import { products } from '../data/products';
-import ProductCard from '../components/ProductCard';
+import ProductCard from '../components/common/ProductCard';
 import './Shop.css';
 import './Wishlist.css';
 
