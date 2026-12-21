@@ -1,0 +1,39 @@
+/*Footer*/
+.studio-footer { padding: 45px 4% 15px; background: #171717; color: #ededed; overflow: hidden; }
+.footer-main { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 30px; padding-bottom: 35px; }
+
+/*Brand*/
+.footer-brand > a:first-child { font-size: 20px; font-weight: 600; letter-spacing: -1px; }
+.footer-brand p { font-size: 13px; color: #aaa; line-height: 1.7; margin: 15px 0; }
+.footer-contact { display: flex; align-items: center; gap: 6px; width: fit-content; font-size: 10px; letter-spacing: .5px; border-bottom: 1px solid #777; padding-bottom: 5px; }
+
+/*Navigation*/
+.footer-group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer-group h3 { font-size: 11px; font-weight: 500; letter-spacing: 1px; margin-bottom: 5px; }
+.footer-group a { font-size: 13px; color: #aaa; transition: .2s; }
+.footer-group a:hover { color: #fff; }
+
+/*Bottom*/
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; border-top: 1px solid #444; padding: 20px 0; }
+.footer-bottom p, .footer-bottom span { font-size: 10px; color: #aaa; }
+.footer-bottom button { display: flex; align-items: center; gap: 8px; color: #ededed; font-size: 10px; }
+
+/*Wordmark*/
+.footer-wordmark { font-size: clamp(28px, 5.5vw, 85px); font-weight: 600; line-height: 1.1; letter-spacing: -.06em; white-space: nowrap; text-align: center; padding: 10px 0; }
+
+/*Tablet*/
+@media (max-width: 900px) {
+  .studio-footer { padding-top: 35px; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+}
+
+/*Mobile*/
+@media (max-width: 600px) {
+  .studio-footer { padding: 30px 4% 15px; }
+  .footer-main { gap: 25px 15px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand > a:first-child { font-size: 18px; }
+  .footer-group a { font-size: 12px; }
+  .footer-bottom { gap: 12px; }
+  .footer-bottom p { width: 100%; }
+}
