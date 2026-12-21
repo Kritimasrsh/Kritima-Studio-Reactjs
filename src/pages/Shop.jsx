@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Search, ArrowLeft } from 'lucide-react';
 import { products } from '../data/products';
 import { categories } from '../data/categories';
-import ProductCard from '../components/ProductCard';
+import ProductCard from '../components/common/ProductCard';
 import './Shop.css';
 
 function Shop() {
