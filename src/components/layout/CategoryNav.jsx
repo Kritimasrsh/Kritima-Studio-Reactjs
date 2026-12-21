@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { categories } from '../data/categories';
+import { categories } from '../../data/categories';
 
 function CategoryNav() {
   const { pathname, search } = useLocation();
