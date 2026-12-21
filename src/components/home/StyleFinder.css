@@ -1,0 +1,64 @@
+/*Style finder*/
+.style-finder { padding: 45px 4%; background: #ededed; border-top: 1px solid #ccc; }
+.finder-heading p { font-size: 10px; letter-spacing: 1.5px; color: #666; }
+.finder-heading h2 { font-size: clamp(30px, 3.5vw, 52px); font-weight: 500; letter-spacing: -.05em; margin: 8px 0 25px; }
+
+/*Quiz layout*/
+.finder-layout { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: 35px; align-items: center; }
+.finder-image { position: relative; height: 420px; overflow: hidden; background: #ddd; }
+.finder-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.finder-image span { position: absolute; bottom: 15px; left: 15px; background: #ededed; padding: 10px; font-size: 9px; letter-spacing: 1px; }
+.finder-content { width: 100%; max-width: 650px; margin: auto; padding: 10px 5%; }
+.finder-step { font-size: 10px; letter-spacing: 1.5px; color: #666; }
+
+/*Progress*/
+.finder-progress { display: flex; gap: 6px; margin: 12px 0 25px; }
+.finder-progress span { flex: 1; height: 2px; background: #ccc; transition: .3s; }
+.finder-progress span.active { background: #111; }
+.finder-content h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -.04em; margin-bottom: 20px; }
+
+/*Answer options*/
+.finder-options { display: grid; gap: 10px; }
+.finder-options button { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1px solid #bbb; background: transparent; font-size: 13px; text-align: left; transition: .3s; }
+.finder-options button:hover, .finder-options button.active { border-color: #111; background: #fff; }
+.finder-options button span { width: 14px; height: 14px; border: 1px solid #999; border-radius: 50%; }
+.finder-options button.active span { background: #111; border: 3px solid #fff; outline: 1px solid #111; }
+
+/*Navigation*/
+.finder-actions { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 20px; }
+.finder-next, .finder-back { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 11px; letter-spacing: .5px; }
+.finder-next { flex: 1; background: #111; color: #fff; padding: 15px; }
+.finder-next:hover { background: #333; }
+.finder-next:disabled { opacity: .4; cursor: not-allowed; }
+.finder-back { padding: 12px 0; }
+
+/*Results*/
+.finder-results { animation: finderFade .5s ease; }
+.finder-result-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 25px; }
+.finder-result-heading h3 { font-size: clamp(25px, 3vw, 40px); font-weight: 500; letter-spacing: -.05em; margin: 8px 0; }
+.finder-result-heading p { font-size: 12px; color: #666; }
+.finder-result-heading button { display: flex; align-items: center; gap: 8px; font-size: 11px; white-space: nowrap; border-bottom: 1px solid #111; padding-bottom: 6px; }
+.finder-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.finder-products .product-image { aspect-ratio: 3/4; overflow: hidden; }
+.finder-products .product-image > a { display: block; width: 100%; height: 100%; }
+.finder-products .product-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes finderFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/*Responsive*/
+@media (max-width: 900px) {
+  .style-finder { padding: 35px 4%; }
+  .finder-layout { gap: 20px; }
+  .finder-content { padding: 10px 0; }
+  .finder-image { height: 400px; }
+}
+@media (max-width: 600px) {
+  .style-finder { padding: 30px 4%; }
+  .finder-layout { grid-template-columns: 1fr; }
+  .finder-image { height: 280px; }
+  .finder-content { padding: 10px 0; }
+  .finder-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  .finder-result-heading { align-items: flex-start; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder-results { animation: none; }
+}
