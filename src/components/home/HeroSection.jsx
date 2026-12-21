@@ -35,7 +35,7 @@ function HeroSection() {
       </div>
       {/*Left panel*/}
       <div className="studio-panel studio-left">
-        <span className="studio-cross" aria-hidden="true">‎ . ݁⋆ ۶ৎ ݁˖ . ݁</span>
+        <span className="studio-cross" aria-hidden="true">────۶ৎ────</span>
         <p className="studio-label">KRITIMA STUDIO<br/>COLLECTION 2026</p>
         <span className="studio-rule"/>
         <h1 className="studio-heading" aria-label="Wear your own way">
@@ -52,7 +52,7 @@ function HeroSection() {
       </div>
       {/*Right panel*/}
       <div className="studio-panel studio-right">
-        <span className="studio-cross" aria-hidden="true">⋆✴︎˚｡⋆</span>
+        <span className="studio-cross" aria-hidden="true">── ⋆⋅𖤓⋅⋆ ──</span>
         <p className="studio-label">THE ART OF<br/>BEING YOURSELF.</p>
         <span className="studio-rule"/>
         <div className="studio-heading" aria-hidden="true">
