@@ -1,0 +1,26 @@
+/*Editorial marquee*/
+.editorial-marquee { width: 100%; overflow: hidden; padding: 18px 0; background: #dedede; color: #171717; }
+.editorial-track { display: flex; width: max-content; animation: editorialScroll 40s linear infinite; }
+.editorial-group { display: flex; align-items: center; flex-shrink: 0; }
+.editorial-text { display: flex; align-items: center; gap: 32px; padding-right: 32px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(13px, 1.3vw, 20px); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+.editorial-text b { font-size: 20px; font-weight: 400; }
+
+/*Animation*/
+@keyframes editorialScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.editorial-marquee:hover .editorial-track { animation-play-state: paused; }
+
+/*Mobile*/
+@media (max-width: 600px) {
+  .editorial-marquee { padding: 12px 0; }
+  .editorial-text { font-size: 13px; gap: 20px; padding-right: 20px; }
+  .editorial-text b { font-size: 15px; }
+}
+
+/*Accessibility*/
+@media (prefers-reduced-motion: reduce) {
+  .editorial-track { animation: none; }
+  .editorial-marquee { overflow-x: auto; }
+}
