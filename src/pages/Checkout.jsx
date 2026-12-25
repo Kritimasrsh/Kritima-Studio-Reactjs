@@ -1,29 +1,81 @@
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../utils/formatPrice';
 import './Checkout.css';
 
-//Provinces of Nepal
 const provinces = ['Koshi', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim'];
 
 function Checkout() {
   const { cart, subtotal, clearCart } = useCart();
+  const { user, addresses, saveAddress, addOrder } = useAuth();
   const [order, setOrder] = useState(null);
-  const [province, setProvince] = useState('');
+  const [selectedAddress, setSelectedAddress] = useState(() => addresses.find(item => item.isDefault)?.id || '');
+  const [form, setForm] = useState(() => {
+    const saved = addresses.find(item => item.isDefault);
+    return {
+      fullName: saved?.fullName || user.name,
+      email: user.email,
+      phone: saved?.phone || user.phone || '',
+      province: saved?.province || '',
+      district: saved?.district || '',
+      city: saved?.city || '',
+      ward: saved?.ward || '',
+      address: saved?.address || ''
+    };
+  });
+  const [saveDelivery, setSaveDelivery] = useState(false);
   const delivery = cart.length ? 150 : 0;
   const total = subtotal + delivery;
+
+  function handleChange(e) {
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setSelectedAddress('');
+  }
+
+  //Select saved address
+  function handleAddress(id) {
+    setSelectedAddress(id);
+    setSaveDelivery(false);
+    const saved = addresses.find(item => item.id === id);
+    setForm({
+      fullName: saved?.fullName || user.name,
+      email: user.email,
+      phone: saved?.phone || user.phone || '',
+      province: saved?.province || '',
+      district: saved?.district || '',
+      city: saved?.city || '',
+      ward: saved?.ward || '',
+      address: saved?.address || ''
+    });
+  }
 
   //Place demo order
   function handleSubmit(e) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    setOrder({
+    if (!cart.length) return;
+    const deliveryAddress = {
+      fullName: form.fullName.trim(), phone: form.phone,
+      province: form.province, district: form.district,
+      city: form.city, ward: form.ward, address: form.address
+    };
+    const newOrder = {
       id: `KS-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
-      name: data.fullName,
-      total
-    });
+      date: new Date().toISOString(),
+      name: form.fullName,
+      email: form.email,
+      items: cart.map(item => ({ ...item })),
+      subtotal, delivery, total,
+      status: 'Processing',
+      payment: 'cod',
+      deliveryAddress
+    };
+    if (saveDelivery && !selectedAddress) saveAddress(deliveryAddress);
+    addOrder(newOrder);
+    setOrder(newOrder);
     clearCart();
     window.scrollTo(0, 0);
   }
@@ -36,6 +88,7 @@ function Checkout() {
       <p>Your demo order has been placed.</p>
       <p>Order reference: {order.id}</p>
       <p>Total: {formatPrice(order.total)}</p>
+      <Link to="/orders">VIEW MY ORDERS</Link>
       <Link to="/shop">CONTINUE SHOPPING</Link>
     </section>
   );
@@ -62,13 +115,13 @@ function Checkout() {
             <h2>01 / Contact information</h2>
             <div className="checkout-fields">
               <label className="full-field">Full name
-                <input name="fullName" placeholder="Enter your full name" autoComplete="name" required/>
+                <input name="fullName" value={form.fullName} onChange={handleChange} autoComplete="name" required/>
               </label>
               <label>Email address
-                <input type="email" name="email" placeholder="Email address" autoComplete="email" required/>
+                <input type="email" name="email" value={form.email} readOnly/>
               </label>
               <label>Mobile number
-                <input type="tel" name="phone" placeholder="98XXXXXXXX" autoComplete="tel" pattern="(\+977[ ]?)?9[0-9]{9}" title="Enter a 10-digit Nepali mobile number" required/>
+                <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="98XXXXXXXX" autoComplete="tel" pattern="(\+977[ ]?)?9[0-9]{9}" required/>
               </label>
             </div>
           </div>
@@ -76,28 +129,42 @@ function Checkout() {
           <div className="checkout-section">
             <h2>02 / Delivery address</h2>
             <div className="checkout-fields">
-              <label className="full-field">Country
-                <input value="Nepal" readOnly/>
-              </label>
+              {!!addresses.length && (
+                <label className="full-field">Saved addresses
+                  <select value={selectedAddress} onChange={e => handleAddress(e.target.value)}>
+                    <option value="">Enter a new address</option>
+                    {addresses.map(item => (
+                      <option key={item.id} value={item.id}>{item.address}, {item.city}{item.isDefault ? ' (Default)' : ''}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <label className="full-field">Country<input value="Nepal" readOnly/></label>
               <label>Province
-                <select name="province" value={province} onChange={e => setProvince(e.target.value)} required>
+                <select name="province" value={form.province} onChange={handleChange} required>
                   <option value="">Select province</option>
                   {provinces.map(item => <option key={item}>{item}</option>)}
                 </select>
               </label>
               <label>District
-                <input name="district" placeholder="Enter district" required/>
+                <input name="district" value={form.district} onChange={handleChange} placeholder="Enter district" required/>
               </label>
               <label>Municipality / City
-                <input name="city" placeholder="Enter municipality or city" required/>
+                <input name="city" value={form.city} onChange={handleChange} placeholder="Enter municipality or city" required/>
               </label>
               <label>Ward number
-                <input type="number" name="ward" placeholder="Ward no." min="1" max="35" required/>
+                <input type="number" name="ward" value={form.ward} onChange={handleChange} min="1" max="35" required/>
               </label>
               <label className="full-field">Street / Tole
-                <input name="address" placeholder="Street, tole or nearby landmark" required/>
+                <input name="address" value={form.address} onChange={handleChange} placeholder="Street, tole or nearby landmark" required/>
               </label>
             </div>
+            {!selectedAddress && (
+              <label className="checkout-payment">
+                <input type="checkbox" checked={saveDelivery} onChange={e => setSaveDelivery(e.target.checked)}/>
+                <span>Save this address for future orders</span>
+              </label>
+            )}
           </div>
           {/*Payment*/}
           <div className="checkout-section">
@@ -139,4 +206,5 @@ function Checkout() {
     </section>
   );
 }
+
 export default Checkout;
