@@ -1,0 +1,82 @@
+/*Base*/
+.about-page { background: #ededed; color: #171717; }
+.about-page h1, .about-page h2, .about-page h3 { font-weight: 500; }
+.about-page p { font-size: 14px; line-height: 1.8; color: #666; }
+.about-label { font-size: 10px; letter-spacing: 1.2px; color: #666; }
+.about-page h2 { font-size: clamp(28px, 3.5vw, 52px); letter-spacing: -.055em; line-height: 1.1; margin-top: 12px; }
+
+/*Hero*/
+.about-hero { padding: 30px 4% 60px; }
+.about-top { display: flex; justify-content: space-between; padding-bottom: 15px; border-bottom: 1px solid #aaa; font-size: 11px; letter-spacing: 1px; }
+.about-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding-top: 30px; align-items: stretch; }
+.about-intro { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; padding: 25px 0; }
+.about-intro h1 { font-size: clamp(36px, 5.5vw, 90px); letter-spacing: -.07em; line-height: .98; max-width: 700px; }
+.about-intro-text { max-width: 490px; }
+.about-intro-text p + p { margin-top: 15px; }
+.about-hero-image { min-height: 480px; overflow: hidden; }
+.about-hero-image img { width: 100%; height: 100%; max-height: 650px; object-fit: cover; display: block; }
+
+/*Approach*/
+.about-approach { background: #dedede; padding: 55px 4%; }
+.about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; margin-top: 45px; }
+.about-number { display: block; font-size: 35px; font-weight: 400; letter-spacing: -2px; padding-bottom: 18px; border-bottom: 1px solid #aaa; }
+.about-values h3 { font-size: 19px; margin: 20px 0 10px; }
+.about-values p { max-width: 330px; font-size: 13px; }
+
+/*Collection*/
+.about-collection { padding: 65px 4%; }
+.about-section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 30px; }
+.about-section-heading a { display: flex; align-items: center; gap: 8px; font-size: 11px; white-space: nowrap; }
+.about-collection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.about-collection-image { aspect-ratio: 4/5; overflow: hidden; background: #dedede; }
+.about-collection-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.about-collection-card:hover img { transform: scale(1.04); }
+.about-collection-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 17px 0; border-bottom: 1px solid #bbb; }
+.about-collection-title h3 { font-size: 16px; }
+
+/*Experience*/
+.about-experience { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin: 0 4%; padding: 45px 0 65px; border-top: 1px solid #bbb; }
+.about-experience p { max-width: 440px; margin-top: 20px; }
+.about-feature-links { display: flex; flex-direction: column; }
+.about-feature-links a { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 20px 0; border-bottom: 1px solid #bbb; font-size: 14px; transition: padding .25s; }
+.about-feature-links a:hover { padding-left: 10px; }
+
+/*Contact*/
+.about-contact { display: flex; justify-content: space-between; align-items: flex-end; gap: 25px; padding: 45px 4%; background: #dedede; }
+.about-contact p { margin-top: 15px; }
+.about-contact a { display: flex; align-items: center; gap: 12px; background: #171717; color: #fff; padding: 15px 22px; font-size: 11px; white-space: nowrap; transition: background .25s; }
+.about-contact a:hover { background: #444; }
+
+/*Tablet*/
+@media (max-width: 900px) {
+  .about-hero-grid { gap: 4%; }
+  .about-hero-image { min-height: 400px; }
+  .about-intro { padding: 10px 0; gap: 20px; }
+  .about-values { gap: 20px; }
+  .about-collection-grid { gap: 12px; }
+  .about-collection-title h3 { font-size: 14px; }
+}
+
+/*Mobile*/
+@media (max-width: 600px) {
+  .about-hero { padding: 20px 5% 35px; }
+  .about-hero-grid { grid-template-columns: 1fr; gap: 25px; padding-top: 15px; }
+  .about-intro h1 { font-size: clamp(38px, 10vw, 60px); }
+  .about-intro { gap: 25px; }
+  .about-hero-image { min-height: 0; height: 380px; }
+  .about-page p { font-size: 13px; }
+  .about-approach, .about-collection { padding: 35px 5%; }
+  .about-values { grid-template-columns: 1fr; gap: 25px; margin-top: 30px; }
+  .about-number { font-size: 28px; padding-bottom: 12px; }
+  .about-values h3 { margin: 12px 0 8px; }
+  .about-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  .about-collection-title h3 { font-size: 12px; }
+  .about-collection-title svg { width: 15px; flex-shrink: 0; }
+  .about-section-heading a { font-size: 10px; }
+  .about-experience { grid-template-columns: 1fr; gap: 25px; margin: 0 5%; padding: 30px 0 40px; }
+  .about-contact { flex-direction: column; align-items: flex-start; padding: 35px 5%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page * { transition: none; }
+}
