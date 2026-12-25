@@ -1,33 +1,30 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Search, ShoppingBag, UserRound } from 'lucide-react';
+import { Menu, X, ShoppingBag, UserRound } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
+import SearchPanel from './SearchPanel';
 import gsap from 'gsap';
 
 const menuLinks = [
-  ['Home', '/'],
-  ['Shop All', '/shop'],
-  ['About Us', '/about'],
-  ['Contact', '/contact']
+  ['Home', '/'], ['Shop All', '/shop'],
+  ['About Us', '/about'], ['Contact', '/contact']
 ];
 
 const groups = [
   {
     title: 'YOUR ACCOUNT',
-    links: [
-      ['My Profile', '/profile'],
-      ['My Orders', '/orders'],
-      ['Wishlist', '/wishlist']
-    ]
+    links: [['My Profile', '/profile'], ['My Orders', '/orders'], ['Wishlist', '/wishlist']]
   },
   {
     title: 'CUSTOMER CARE',
-    links: [
-      ['Shipping & Returns', '/shipping-returns'],
-      ['FAQs', '/faqs']
-    ]
+    links: [['Shipping & Returns', '/shipping-returns'], ['FAQs', '/faqs']]
   }
+];
+
+const actions = [
+  [ShoppingBag, '/cart', 'Shopping bag'],
+  [UserRound, '/profile', 'My profile']
 ];
 
 function Navbar() {
@@ -37,19 +34,15 @@ function Navbar() {
   const buttonRef = useRef(null);
   const timelineRef = useRef(null);
   const location = useLocation();
-
-  // Global shopping bag and wishlist
   const { cartCount } = useCart();
   const { wishlist } = useWishlist();
 
   const closeMenu = () => setMenuOpen(false);
 
-  // Menu animation
+  //Menu animation
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const reduced = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       gsap.set(menuRef.current, { autoAlpha: 0, y: -15 });
       gsap.set('.menu-animate', { opacity: 0, y: 15 });
@@ -59,8 +52,7 @@ function Navbar() {
           autoAlpha: 1, y: 0, duration: reduced ? 0 : .35
         })
         .to('.menu-animate', {
-          opacity: 1, y: 0,
-          duration: reduced ? 0 : .4,
+          opacity: 1, y: 0, duration: reduced ? 0 : .4,
           stagger: reduced ? 0 : .035
         }, '<');
     }, navbarRef);
@@ -68,29 +60,23 @@ function Navbar() {
     return () => ctx.revert();
   }, []);
 
-  // Toggle animation
   useEffect(() => {
-    menuOpen
-      ? timelineRef.current?.play()
-      : timelineRef.current?.reverse();
+    menuOpen ? timelineRef.current?.play() : timelineRef.current?.reverse();
   }, [menuOpen]);
 
-  // Close after navigation
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location]);
+  useEffect(() => setMenuOpen(false), [location]);
 
-  // Outside click and Escape
+  //Outside click and Escape
   useEffect(() => {
     if (!menuOpen) return;
 
     const click = e => {
-      if (!navbarRef.current?.contains(e.target)) closeMenu();
+      if (!navbarRef.current?.contains(e.target)) setMenuOpen(false);
     };
 
     const key = e => {
       if (e.key === 'Escape') {
-        closeMenu();
+        setMenuOpen(false);
         buttonRef.current?.focus();
       }
     };
@@ -107,16 +93,15 @@ function Navbar() {
   return (
     <header className="navbar" ref={navbarRef}>
       <div className="nav-left">
-        <button
-          ref={buttonRef}
+        <button ref={buttonRef}
           className={`nav-icon menu-button ${menuOpen ? 'menu-active' : ''}`}
           onClick={() => setMenuOpen(prev => !prev)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="category-menu"
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          aria-expanded={menuOpen} aria-controls="category-menu">
+          {menuOpen ? <X size={22}/> : <Menu size={22}/>}
         </button>
+
+        {!menuOpen && <SearchPanel key={location.key}/>}
       </div>
 
       <Link to="/" className="brand-logo" onClick={closeMenu}>
@@ -124,38 +109,22 @@ function Navbar() {
       </Link>
 
       <div className="nav-actions">
-        <Link to="/shop" className="nav-icon"
-          aria-label="Search" onClick={closeMenu}>
-          <Search size={21} strokeWidth={1.5} />
-        </Link>
-
-        {/* Shopping bag counter */}
-        <Link to="/cart" className="nav-icon bag-icon"
-          aria-label={`Shopping bag, ${cartCount} items`}
-          onClick={closeMenu}>
-          <ShoppingBag size={21} strokeWidth={1.5} />
-
-          {cartCount > 0 && (
-            <span className="bag-count" aria-hidden="true">
-              {cartCount > 99 ? '99+' : cartCount}
-            </span>
-          )}
-        </Link>
-
-        <Link to="/profile" className="nav-icon"
-          aria-label="My profile" onClick={closeMenu}>
-          <UserRound size={21} strokeWidth={1.5} />
-        </Link>
+        {actions.map(([Icon, path, label]) => (
+          <Link key={path} to={path} onClick={closeMenu}
+            className={`nav-icon ${path === '/cart' ? 'bag-icon' : ''}`}
+            aria-label={path === '/cart' ? `${label}, ${cartCount} items` : label}>
+            <Icon size={21} strokeWidth={1.5}/>
+            {path === '/cart' && cartCount > 0 && (
+              <span className="bag-count" aria-hidden="true">
+                {cartCount > 99 ? '99+' : cartCount}
+              </span>
+            )}
+          </Link>
+        ))}
       </div>
 
-      <nav
-        id="category-menu"
-        className="category-menu"
-        ref={menuRef}
-        aria-label="Main navigation"
-        aria-hidden={!menuOpen}
-        inert={!menuOpen}
-      >
+      <nav id="category-menu" className="category-menu" ref={menuRef}
+        aria-label="Main navigation" aria-hidden={!menuOpen} inert={!menuOpen}>
         <div className="menu-content">
           <div className="menu-left">
             <p className="menu-heading menu-animate">
@@ -164,9 +133,8 @@ function Navbar() {
 
             <div className="menu-categories">
               {menuLinks.map(([name, path]) => (
-                <Link key={path} to={path}
-                  className="menu-category menu-animate"
-                  onClick={closeMenu}>
+                <Link key={path} to={path} onClick={closeMenu}
+                  className="menu-category menu-animate">
                   {name}
                 </Link>
               ))}
@@ -175,21 +143,15 @@ function Navbar() {
 
           <div className="menu-right">
             {groups.map(({ title, links }, index) => (
-              <div key={title}
-                className={`menu-link-group ${index ? 'account-group' : ''}`}>
+              <div key={title} className={`menu-link-group ${index ? 'account-group' : ''}`}>
                 <p className="menu-heading menu-animate">{title}</p>
 
                 {links.map(([name, path]) => (
-                  <Link key={path} to={path}
-                    className="menu-secondary-link menu-animate"
-                    onClick={closeMenu}>
+                  <Link key={path} to={path} onClick={closeMenu}
+                    className="menu-secondary-link menu-animate">
                     {name}
-
-                    {/* Wishlist counter */}
                     {path === '/wishlist' && wishlist.length > 0 && (
-                      <span className="menu-count">
-                        ({wishlist.length})
-                      </span>
+                      <span className="menu-count">({wishlist.length})</span>
                     )}
                   </Link>
                 ))}
