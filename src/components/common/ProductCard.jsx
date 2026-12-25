@@ -14,16 +14,33 @@ function ProductCard({ product }) {
     <article className="product-card">
       <div className="product-image">
         <Link to={path} aria-label={product.name}>
-          {imageError ? <div className="image-placeholder"><ImageOff size={25} strokeWidth={1}/><span>IMAGE COMING SOON</span></div> : <img src={product.image} alt={product.name} loading="lazy" onError={()=>setImageError(true)}/>}
+          {imageError ? (
+            <div className="image-placeholder">
+              <ImageOff size={25} strokeWidth={1}/>
+              <span>IMAGE COMING SOON</span>
+            </div>
+          ) : (
+            <img src={product.image} alt={product.name}
+              loading="lazy" onError={() => setImageError(true)}/>
+          )}
         </Link>
+
         {product.isNew && <span className="product-tag">NEW</span>}
-        <button className="wishlist-button" onClick={()=>toggleWishlist(product.id)} aria-label={liked?'Remove from wishlist':'Add to wishlist'} aria-pressed={liked}>
-          <Heart size={17} strokeWidth={1.5} fill={liked?'currentColor':'none'}/>
+
+        <button className="wishlist-button"
+          onClick={() => toggleWishlist(product.id)}
+          aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
+          aria-pressed={liked}>
+          <Heart size={17} strokeWidth={1.5} fill={liked ? 'currentColor' : 'none'}/>
         </button>
       </div>
-      <div className="product-info"><Link to={path}>{product.name}</Link><span>{formatPrice(product.price)}</span></div>
-      <div className="product-colors">{product.colors.map(color=><span key={color} style={{backgroundColor:color}}/>)}</div>
+
+      <div className="product-info">
+        <Link to={path}>{product.name}</Link>
+        <span>{formatPrice(product.price)}</span>
+      </div>
     </article>
   );
 }
+
 export default ProductCard;
