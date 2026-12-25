@@ -1,8 +1,8 @@
 import { createContext, useContext, useReducer, useEffect } from 'react';
+import { useToast } from './ToastContext';
 
 const CartContext = createContext(null);
 
-// Manage shopping bag actions
 function cartReducer(state, action) {
   switch (action.type) {
     case 'ADD_ITEM': {
@@ -37,7 +37,6 @@ function cartReducer(state, action) {
   }
 }
 
-// Load saved shopping bag
 function loadCart() {
   try {
     const saved = JSON.parse(localStorage.getItem('kritima-cart'));
@@ -49,8 +48,8 @@ function loadCart() {
 
 export function CartProvider({ children }) {
   const [cart, dispatch] = useReducer(cartReducer, [], loadCart);
+  const { showToast } = useToast();
 
-  // Save shopping bag
   useEffect(() => {
     localStorage.setItem('kritima-cart', JSON.stringify(cart));
   }, [cart]);
@@ -61,15 +60,19 @@ export function CartProvider({ children }) {
       payload: {
         ...product,
         cartId: `${product.id}-${size}-${color}`,
-        size,
-        color,
-        quantity
+        size, color, quantity
       }
     });
+
+    showToast('Added to your bag.');
   }
 
-  const removeFromCart = id =>
+  function removeFromCart(id) {
+    if (!cart.some(item => item.cartId === id)) return;
+
     dispatch({ type: 'REMOVE_ITEM', payload: id });
+    showToast('Item removed from your bag.', 'info');
+  }
 
   const increaseQuantity = id =>
     dispatch({ type: 'INCREASE', payload: id });
@@ -80,7 +83,6 @@ export function CartProvider({ children }) {
   const clearCart = () =>
     dispatch({ type: 'CLEAR_CART' });
 
-  // Calculate totals
   const cartCount = cart.reduce((sum, p) => sum + p.quantity, 0);
   const subtotal = cart.reduce((sum, p) => sum + p.price * p.quantity, 0);
 

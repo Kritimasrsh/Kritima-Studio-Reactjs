@@ -1,9 +1,11 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { useToast } from './ToastContext';
 
 const WishlistContext = createContext(null);
 
 export function WishlistProvider({ children }) {
-  // Load saved wishlist
+  const { showToast } = useToast();
+
   const [wishlist, setWishlist] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('wishlist'));
@@ -13,17 +15,26 @@ export function WishlistProvider({ children }) {
     }
   });
 
-  // Save wishlist changes
+  const wishlistRef = useRef(wishlist);
+
   useEffect(() => {
     localStorage.setItem('wishlist', JSON.stringify(wishlist));
   }, [wishlist]);
 
-  // Add or remove product
   function toggleWishlist(id) {
-    setWishlist(prev =>
-      prev.includes(id)
-        ? prev.filter(item => item !== id)
-        : [...prev, id]
+    const current = wishlistRef.current;
+    const liked = current.includes(id);
+
+    const updated = liked
+      ? current.filter(item => item !== id)
+      : [...current, id];
+
+    wishlistRef.current = updated;
+    setWishlist(updated);
+
+    showToast(
+      liked ? 'Removed from your wishlist.' : 'Saved to your wishlist.',
+      liked ? 'info' : 'success'
     );
   }
 
@@ -36,7 +47,6 @@ export function WishlistProvider({ children }) {
   );
 }
 
-// Custom wishlist hook
 export function useWishlist() {
   return useContext(WishlistContext);
 }
